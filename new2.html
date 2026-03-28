@@ -310,7 +310,7 @@ footer strong{color:var(--text2);}
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-top">
     <div class="logo-wrap" id="logoWrap">
-      <img src="logo_1.png" alt="NN" id="logoImg">
+      <img src="logo (1).png" alt="NN" id="logoImg">
       <span class="logo-fallback" id="logoFb">NN</span>
     </div>
     <div class="sidebar-name">NN Student Council</div>
@@ -540,7 +540,7 @@ footer strong{color:var(--text2);}
         </select>
       </div>
       <div class="fg"><label class="flabel">Badge Label</label><input class="finput" id="fBadge" type="text" placeholder="e.g. President"></div>
-      <div class="fg"><label class="flabel">Email</label><input class="finput" id="fEmail" type="email" placeholder="name@student.naran.edu.mn"></div>
+      <div class="fg"><label class="flabel">Email</label><input class="finput" id="fEmail" type="email" placeholder="name@naran.edu.mn"></div>
       <div class="fg ffull"><label class="flabel">Photo URL (optional, or use upload above)</label><input class="finput" id="fPhoto" type="text" placeholder="https://…"></div>
       <div class="fg ffull"><label class="flabel">Responsibilities (comma-separated)</label><input class="finput" id="fResps" type="text" placeholder="Leadership, Planning, Advocacy"></div>
       <div class="fg ffull"><label class="flabel">Bio</label><textarea class="finput" id="fBio" placeholder="Short description…"></textarea></div>
@@ -624,14 +624,14 @@ const db = getFirestore(app);
 
 // ===== SEED DATA =====
 const SEED_MEMBERS = [
-  {id:"1",name:"Munkhenerel",role:"President",class:"12B",category:"leadership",photo:"test-removebg-preview.png",badge:"President",responsibilities:["Leadership","Strategic Planning","Student Advocacy","Council Management"],bio:"Leading the NN Student Council with dedication and vision. Committed to representing student voices and improving campus life.",email:"munkhenerel@student.naran.edu.mn"},
-  {id:"2",name:"Misheel",role:"Vice President",class:"11A",category:"leadership",photo:null,badge:"VP",responsibilities:["Operations","Event Coordination","Team Support"],bio:"Supporting the president and managing day-to-day operations of the student council.",email:"misheel@student.naran.edu.mn"},
-  {id:"3",name:"Bilguun",role:"Secretary",class:"12B",category:"leadership",photo:null,badge:"Secretary",responsibilities:["Documentation","Communications","Record Keeping"],bio:"Managing all official documentation and communications for the student council.",email:"bilguun@student.naran.edu.mn"},
-  {id:"4",name:"Tselmuun",role:"Class Representative",class:"10B",category:"representative",photo:null,badge:"10B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing the interests and concerns of Grade 10B students.",email:"tselmuun@student.naran.edu.mn"},
-  {id:"5",name:"Emuujin",role:"Class Representative",class:"11B",category:"representative",photo:null,badge:"11B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 11B students.",email:"emuujin@student.naran.edu.mn"},
-  {id:"6",name:"Goomaral",role:"Class Representative",class:"12A",category:"representative",photo:null,badge:"12A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 12A students.",email:"goomaral@student.naran.edu.mn"},
-  {id:"7",name:"Enguun",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"enguun@student.naran.edu.mn"},
-  {id:"8",name:"Chinhuslen",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"chinhuslen@student.naran.edu.mn"},
+  {id:"1",name:"Munkhenerel",role:"President",class:"12B",category:"leadership",photo:"test-removebg-preview.png",badge:"President",responsibilities:["Leadership","Strategic Planning","Student Advocacy","Council Management"],bio:"Leading the NN Student Council with dedication and vision. Committed to representing student voices and improving campus life.",email:"munkhenerel@naran.edu.mn"},
+  {id:"2",name:"Misheel",role:"Vice President",class:"11A",category:"leadership",photo:null,badge:"VP",responsibilities:["Operations","Event Coordination","Team Support"],bio:"Supporting the president and managing day-to-day operations of the student council.",email:"misheel@.naran.edu.mn"},
+  {id:"3",name:"Bilguun",role:"Secretary",class:"12B",category:"leadership",photo:null,badge:"Secretary",responsibilities:["Documentation","Communications","Record Keeping"],bio:"Managing all official documentation and communications for the student council.",email:"bilguun@naran.edu.mn"},
+  {id:"4",name:"Tselmuun",role:"Class Representative",class:"10B",category:"representative",photo:null,badge:"10B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing the interests and concerns of Grade 10B students.",email:"tselmuun@naran.edu.mn"},
+  {id:"5",name:"Emuujin",role:"Class Representative",class:"11B",category:"representative",photo:null,badge:"11B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 11B students.",email:"emuujin@naran.edu.mn"},
+  {id:"6",name:"Goomaral",role:"Class Representative",class:"12A",category:"representative",photo:null,badge:"12A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 12A students.",email:"goomaral@naran.edu.mn"},
+  {id:"7",name:"Enguun",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"enguun@naran.edu.mn"},
+  {id:"8",name:"Chinhuslen",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"chinhuslen@naran.edu.mn"},
 ];
 
 const SEED_ANNOUNCEMENTS = [
