@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NN Student Council — Nomt Naran School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or: #e85d26; --or2: #f0892a; --or3: #fbb040;
+  --or-glow: rgba(232,93,38,0.18); --or-glow2: rgba(232,93,38,0.08);
+  --bg: #faf7f3; --bg2: #ffffff; --bg3: #f2ede6;
+  --surface: #ffffff; --surface2: #fdf9f5;
+  --border: rgba(0,0,0,0.07); --border2: rgba(0,0,0,0.12);
+  --text: #1c1510; --text2: #5c4f44; --text3: #a0917f;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.09);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+  --shadow-xl: 0 28px 72px rgba(0,0,0,0.16);
+  --sidebar-w: 272px; --radius: 18px; --radius-sm: 10px; --radius-lg: 26px;
+  --green: #2d7a4f; --green-bg: rgba(45,122,79,0.1);
+  --blue: #1d5fa8; --blue-bg: rgba(29,95,168,0.1);
+  --red: #c0392b; --red-bg: rgba(192,57,43,0.1);
+  --gold: #b8860b; --gold-bg: rgba(184,134,11,0.1);
+}
+[data-theme="dark"] {
+  --bg: #100e0b; --bg2: #181410; --bg3: #201c16;
+  --surface: #1c1814; --surface2: #231e18;
+  --border: rgba(255,255,255,0.06); --border2: rgba(255,255,255,0.11);
+  --text: #f2ede5; --text2: #b8a898; --text3: #70604e;
+  --shadow: 0 2px 12px rgba(0,0,0,0.5); --shadow-md: 0 8px 28px rgba(0,0,0,0.55);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6); --shadow-xl: 0 28px 72px rgba(0,0,0,0.65);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:transparent;} ::-webkit-scrollbar-thumb{background:var(--or);border-radius:3px;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--or);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .7s,visibility .7s;}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-logo{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:white;letter-spacing:-.05em;animation:lp 1.2s ease-in-out infinite alternate;}
+@keyframes lp{from{opacity:.5;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+.loader-bar{width:120px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;}
+.loader-fill{height:100%;width:0;background:white;border-radius:2px;animation:lf 1.6s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes lf{to{width:100%;}}
+.loader-text{color:rgba(255,255,255,.7);font-size:.78rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:200;transition:transform .35s cubic-bezier(.4,0,.2,1),background .4s;overflow-y:auto;overflow-x:hidden;}
+.sidebar-top{padding:30px 22px 24px;border-bottom:1px solid var(--border);text-align:center;}
+.logo-wrap{width:80px;height:80px;margin:0 auto 14px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 6px 20px var(--or-glow);transition:transform .3s,box-shadow .3s;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.logo-wrap:hover{transform:scale(1.08) rotate(-3deg);box-shadow:0 10px 28px var(--or-glow);}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;}
+.logo-fallback{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:white;display:none;}
+.sidebar-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.3;}
+.sidebar-sub{font-size:.78rem;color:var(--text3);margin-top:3px;font-weight:400;letter-spacing:.3px;}
+.nav-group{padding:14px 14px 0;}
+.nav-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--or);padding:0 8px;margin-bottom:6px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:10px 11px;color:var(--text2);text-decoration:none;border-radius:var(--radius-sm);font-size:.88rem;font-weight:500;transition:all .2s;margin-bottom:2px;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;}
+.nav-item .nav-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:var(--bg3);font-size:.85rem;transition:all .2s;flex-shrink:0;}
+.nav-item:hover{color:var(--text);} .nav-item:hover .nav-icon{background:var(--or-glow2);}
+.nav-item.active{color:var(--or);font-weight:600;} .nav-item.active .nav-icon{background:var(--or-glow2);}
+.nav-badge{margin-left:auto;background:var(--or);color:white;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:10px;min-width:20px;text-align:center;}
+.sidebar-footer{margin-top:auto;padding:14px;border-top:1px solid var(--border);}
+.theme-btn{width:100%;padding:10px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text2);border-radius:var(--radius-sm);font-size:.84rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;}
+.theme-btn:hover{border-color:var(--or);color:var(--or);}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);min-height:100vh;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:100px 72px 88px;background:var(--or);}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#c94d18 0%,var(--or) 40%,var(--or2) 75%,var(--or3) 100%);}
+.hero-pattern{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(circle,white 1.5px,transparent 1.5px);background-size:28px 28px;}
+.hero-glow{position:absolute;top:-120px;right:-80px;width:560px;height:560px;background:radial-gradient(circle,rgba(255,255,255,.15) 0%,transparent 60%);animation:hg 8s ease-in-out infinite;}
+.hero-glow2{position:absolute;bottom:-100px;left:30%;width:440px;height:440px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 60%);animation:hg 11s ease-in-out infinite reverse;}
+@keyframes hg{0%,100%{transform:translate(0,0);}50%{transform:translate(24px,-24px);}}
+.hero-inner{position:relative;z-index:1;max-width:680px;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);padding:5px 15px;border-radius:30px;font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.95);margin-bottom:22px;animation:fu .6s ease both;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:900;line-height:1.0;letter-spacing:-.04em;color:white;margin-bottom:14px;animation:fu .6s ease .1s both;}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,.85);font-weight:300;animation:fu .6s ease .2s both;letter-spacing:.1px;}
+.hero-stats{display:flex;gap:40px;margin-top:44px;animation:fu .6s ease .3s both;}
+.hero-stat-n{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;line-height:1;color:white;}
+.hero-stat-l{font-size:.75rem;color:rgba(255,255,255,.72);font-weight:400;margin-top:3px;letter-spacing:.5px;text-transform:uppercase;}
+@keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ADMIN BAR */
+.admin-bar{background:var(--surface2);border-bottom:2px solid var(--or);padding:0 72px;display:flex;align-items:center;gap:10px;height:0;overflow:hidden;transition:height .4s ease;}
+.admin-bar.open{height:64px;}
+.admin-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--or);white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.abtn{padding:8px 18px;background:linear-gradient(135deg,var(--or),var(--or2));color:white;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;box-shadow:0 2px 8px var(--or-glow);}
+.abtn:hover{transform:translateY(-1px);box-shadow:0 4px 14px var(--or-glow);}
+.abtn.danger{background:linear-gradient(135deg,var(--red),#a93226);box-shadow:0 2px 8px rgba(192,57,43,.2);}
+.abtn.ghost{background:none;border:1.5px solid var(--border2);color:var(--text2);box-shadow:none;}
+.abtn.ghost:hover{border-color:var(--or);color:var(--or);box-shadow:none;}
+
+/* PAGE SECTIONS */
+.page-section{display:none;} .page-section.active{display:block;}
+
+/* CONTENT */
+.content{padding:60px 72px;}
+.section-head{margin-bottom:36px;}
+.section-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:5px;letter-spacing:-.02em;}
+.section-sub{color:var(--text3);font-size:.9rem;font-weight:400;}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap;}
+.search-wrap{position:relative;flex:1;min-width:220px;max-width:420px;}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.88rem;pointer-events:none;opacity:.5;}
+.search-input{width:100%;padding:12px 14px 12px 42px;background:var(--surface);border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:.9rem;font-weight:400;color:var(--text);transition:all .25s;outline:none;}
+.search-input::placeholder{color:var(--text3);}
+.search-input:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or-glow);}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:32px;}
+.fchip{padding:8px 16px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text2);border-radius:30px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .22s;font-family:inherit;}
+.fchip:hover{border-color:var(--or);color:var(--or);}
+.fchip.on{background:var(--or);color:white;border-color:transparent;box-shadow:0 3px 12px var(--or-glow);}
+
+/* MEMBERS GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:22px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,border-color .25s;animation:cin .45s ease both;position:relative;}
+@keyframes cin{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(232,93,38,.3);}
+.card-badge{position:absolute;top:12px;right:12px;z-index:10;background:var(--or);color:white;padding:4px 11px;border-radius:15px;font-size:.72rem;font-weight:600;letter-spacing:.3px;}
+.card-img{width:100%;height:260px;background:var(--bg3);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-img img{transform:scale(1.06);}
+.card-initial{font-family:'Playfair Display',serif;font-size:5.5rem;font-weight:900;background:linear-gradient(135deg,var(--or),var(--or3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;user-select:none;opacity:.25;}
+.card-body{padding:20px 22px;}
+.card-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:-.01em;}
+.card-role{color:var(--or);font-weight:500;font-size:.86rem;}
+.card-class{color:var(--text3);font-size:.78rem;margin-top:2px;font-weight:400;font-family:'DM Mono',monospace;}
+
+/* ===== ANNOUNCEMENTS ===== */
+.announcements-grid{display:flex;flex-direction:column;gap:16px;}
+.ann-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px;animation:cin .4s ease both;transition:box-shadow .25s,border-color .25s;position:relative;overflow:hidden;}
+.ann-card:hover{box-shadow:var(--shadow-md);border-color:rgba(232,93,38,.2);}
+.ann-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;}
+.ann-card.priority-high::before{background:var(--red);}
+.ann-card.priority-medium::before{background:var(--or);}
+.ann-card.priority-low::before{background:var(--green);}
+.ann-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px;}
+.ann-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ann-icon.high{background:var(--red-bg);}
+.ann-icon.medium{background:var(--or-glow2);}
+.ann-icon.low{background:var(--green-bg);}
+.ann-meta{flex:1;}
+.ann-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.ann-date{font-size:.75rem;color:var(--text3);font-family:'DM Mono',monospace;}
+.ann-body{color:var(--text2);font-size:.9rem;line-height:1.75;}
+.ann-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:.73rem;font-weight:600;margin-top:12px;}
+.ann-tag.high{background:var(--red-bg);color:var(--red);}
+.ann-tag.medium{background:var(--or-glow2);color:var(--or);}
+.ann-tag.low{background:var(--green-bg);color:var(--green);}
+.ann-admin-btns{display:none;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.ann-admin-btns.show{display:flex;}
+
+/* ===== EVENTS CALENDAR ===== */
+.cal-layout{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;}
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.cal-header{padding:22px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cal-month{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--text);letter-spacing:-.02em;}
+.cal-nav{display:flex;gap:6px;}
+.cal-nav-btn{width:34px;height:34px;border:1.5px solid var(--border2);background:var(--bg3);color:var(--text2);border-radius:8px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit;}
+.cal-nav-btn:hover{border-color:var(--or);color:var(--or);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-dow{padding:10px 0;text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;margin:2px;transition:all .18s;position:relative;font-size:.88rem;font-weight:400;}
+.cal-day:hover{background:var(--bg3);}
+.cal-day.other-month{color:var(--text3);}
+.cal-day.today{background:var(--or-glow2);color:var(--or);font-weight:700;}
+.cal-day.has-event::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--or);border-radius:50%;}
+.cal-day.selected{background:var(--or);color:white;font-weight:700;}
+.cal-day.selected::after{background:white;}
+.cal-day.selected:hover{background:var(--or);}
+.events-sidebar{display:flex;flex-direction:column;gap:14px;}
+.events-sidebar-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.events-list{display:flex;flex-direction:column;gap:10px;}
+.event-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;transition:box-shadow .2s,border-color .2s;cursor:pointer;}
+.event-item:hover{box-shadow:var(--shadow);border-color:rgba(232,93,38,.25);}
+.event-item-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.event-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.event-name{font-size:.88rem;font-weight:600;color:var(--text);}
+.event-time{font-size:.76rem;color:var(--text3);font-family:'DM Mono',monospace;}
+.event-location{font-size:.78rem;color:var(--text3);display:flex;align-items:center;gap:4px;}
+.event-colors{academic:var(--blue);sports:var(--green);social:var(--or);other:var(--gold);}
+.no-events{text-align:center;padding:28px;color:var(--text3);font-size:.88rem;}
+
+/* VIEW MODAL */
+.modal-bg{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.72);backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal-box{background:var(--surface);border-radius:26px;max-width:640px;width:100%;overflow:hidden;animation:mu .38s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-xl);max-height:90vh;overflow-y:auto;}
+@keyframes mu{from{opacity:0;transform:translateY(36px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.mhead{background:linear-gradient(135deg,#c94d18,var(--or) 50%,var(--or2));padding:44px 40px;text-align:center;color:white;position:relative;}
+.mclose{position:absolute;top:16px;right:16px;width:38px;height:38px;background:rgba(255,255,255,.18);border:none;border-radius:50%;color:white;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .22s;}
+.mclose:hover{background:rgba(255,255,255,.3);transform:rotate(90deg);}
+.mavatar{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:white;border:3px solid rgba(255,255,255,.35);}
+.mavatar img{width:100%;height:100%;object-fit:cover;}
+.mname{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:5px;letter-spacing:-.02em;}
+.mrole{font-size:.88rem;opacity:.88;font-weight:400;}
+.mbody{padding:32px 40px;}
+.msec{margin-bottom:24px;}
+.msec-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{padding:5px 12px;background:var(--or-glow2);color:var(--or);border:1px solid rgba(232,93,38,.18);border-radius:14px;font-size:.8rem;font-weight:500;}
+.mbio{color:var(--text2);font-size:.92rem;line-height:1.8;}
+.socials{display:flex;gap:9px;}
+.sbtn{width:42px;height:42px;background:linear-gradient(135deg,var(--or),var(--or2));color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.95rem;transition:all .22s;box-shadow:0 3px 10px var(--or-glow);}
+.sbtn:hover{transform:translateY(-3px) scale(1.1);}
+.admin-card-btns{display:none;gap:8px;margin-top:18px;}
+.admin-card-btns.show{display:flex;}
+.member-photo-preview{width:100%;height:160px;border-radius:var(--radius-sm);object-fit:cover;margin-top:8px;display:none;}
+.member-photo-preview.show{display:block;}
+
+/* LOGIN MODAL */
+.lbg{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.8);backdrop-filter:blur(18px);align-items:center;justify-content:center;}
+.lbg.open{display:flex;}
+.lbox{background:var(--surface);border-radius:22px;padding:44px;width:100%;max-width:380px;box-shadow:var(--shadow-xl);animation:mu .38s ease;}
+.ltitle{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.lsub{color:var(--text3);font-size:.85rem;margin-bottom:26px;}
+.fg{margin-bottom:16px;}
+.flabel{display:block;font-size:.78rem;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:.3px;}
+.finput{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:.9rem;color:var(--text);outline:none;transition:all .22s;}
+.finput:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or-glow);}
+.lerr{color:var(--red);font-size:.8rem;margin-bottom:8px;display:none;}
+.lerr.show{display:block;}
+.faction{display:flex;gap:8px;margin-top:18px;}
+select.finput{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;background-color:var(--bg3);}
+textarea.finput{resize:vertical;min-height:80px;}
+
+/* MEMBER FORM MODAL */
+.mfbg{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.8);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:20px;}
+.mfbg.open{display:flex;}
+.mfbox{background:var(--surface);border-radius:22px;padding:36px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:mu .38s ease;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ffull{grid-column:1/-1;}
+.photo-upload-area{border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:all .22s;background:var(--bg3);}
+.photo-upload-area:hover{border-color:var(--or);background:var(--or-glow2);}
+.photo-upload-area input{display:none;}
+.photo-upload-text{font-size:.83rem;color:var(--text3);margin-top:6px;}
+.photo-preview-img{width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:10px;display:none;}
+.photo-preview-img.show{display:block;}
+
+/* ANN FORM */
+.afbg{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.8);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:20px;}
+.afbg.open{display:flex;}
+.afbox{background:var(--surface);border-radius:22px;padding:36px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:mu .38s ease;}
+
+/* EVENT FORM */
+.efbg{display:none;position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.8);backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:20px;}
+.efbg.open{display:flex;}
+.efbox{background:var(--surface);border-radius:22px;padding:36px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-xl);animation:mu .38s ease;}
+
+/* EMPTY */
+.empty{grid-column:1/-1;text-align:center;padding:72px 24px;color:var(--text3);}
+.empty-icon{font-size:2.8rem;margin-bottom:12px;opacity:.5;}
+.empty-msg{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--text2);margin-bottom:5px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--text);color:var(--bg);padding:11px 22px;border-radius:26px;font-weight:500;font-size:.84rem;opacity:0;pointer-events:none;transition:all .32s ease;z-index:9000;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* BACK TO TOP */
+.btt{position:fixed;bottom:24px;right:24px;z-index:90;width:46px;height:46px;background:var(--or);color:white;border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 6px 20px var(--or-glow);opacity:0;visibility:hidden;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.btt.show{opacity:1;visibility:visible;}
+.btt:hover{transform:translateY(-4px) scale(1.08);}
+
+/* MOBILE */
+.mtoggle{display:none;position:fixed;top:16px;left:16px;z-index:300;width:44px;height:44px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4.5px;box-shadow:var(--shadow);}
+.mtoggle span{width:18px;height:2px;background:var(--text);border-radius:2px;transition:all .3s;display:block;}
+.mtoggle.open span:nth-child(1){transform:rotate(45deg) translateY(6.5px);}
+.mtoggle.open span:nth-child(2){opacity:0;}
+.mtoggle.open span:nth-child(3){transform:rotate(-45deg) translateY(-6.5px);}
+.overlay{display:none;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);}
+.overlay.show{display:block;}
+
+footer{text-align:center;padding:40px 28px;border-top:1px solid var(--border);color:var(--text3);font-size:.83rem;}
+footer strong{color:var(--text2);}
+
+@media(max-width:1100px){:root{--sidebar-w:250px;} .cal-layout{grid-template-columns:1fr;}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);} .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-xl);}
+  .main{margin-left:0;} .mtoggle{display:flex;}
+  .hero{padding:80px 24px 52px;} .hero-stats{gap:20px;}
+  .content{padding:28px 20px;} .admin-bar{padding:0 20px;}
+  .fgrid{grid-template-columns:1fr;} .mhead{padding:36px 22px;} .mbody{padding:24px 22px;}
+}
+
+/* COLOR DOTS for events */
+.dot-academic{background:var(--blue);}
+.dot-sports{background:var(--green);}
+.dot-social{background:var(--or);}
+.dot-other{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">NN</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Loading Council</div>
+</div>
+
+<button class="mtoggle" id="mobileToggle"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="logo-wrap" id="logoWrap">
+      <img src="logo_1.png" alt="NN" id="logoImg">
+      <span class="logo-fallback" id="logoFb">NN</span>
+    </div>
+    <div class="sidebar-name">NN Student Council</div>
+    <div class="sidebar-sub">Nomt Naran School</div>
+  </div>
+  <nav style="padding:10px 0;flex:1;">
+    <div class="nav-group">
+      <div class="nav-label">Navigate</div>
+      <button class="nav-item active" data-page="home"><span class="nav-icon">🏠</span> Home</button>
+      <button class="nav-item" data-page="members"><span class="nav-icon">👥</span> Members</button>
+      <button class="nav-item" data-page="announcements"><span class="nav-icon">📢</span> Announcements <span class="nav-badge" id="annBadge" style="display:none">0</span></button>
+      <button class="nav-item" data-page="events"><span class="nav-icon">📅</span> Events</button>
+    </div>
+    <div class="nav-group" style="margin-top:4px;">
+      <div class="nav-label">Links</div>
+      <a href="https://www.naran.edu.mn/" target="_blank" class="nav-item"><span class="nav-icon">🌐</span> School Website</a>
+      <a href="mailto:council@naran.edu.mn" class="nav-item"><span class="nav-icon">✉️</span> Contact</a>
+    </div>
+    <div class="nav-group" style="margin-top:4px;">
+      <div class="nav-label">Admin</div>
+      <button class="nav-item" onclick="openLoginModal()"><span class="nav-icon">🔐</span> Admin Login</button>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()"><span>🌙</span> Dark Mode</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO (always visible) -->
+  <section class="hero" id="heroSection">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">✦ 2025–2026 Academic Year</div>
+      <h1>NN Student<br>Council</h1>
+      <p>For students, by students — shaping Nomt Naran School together.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-n" id="heroTotal">—</div><div class="hero-stat-l">Members</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="heroLeaders">—</div><div class="hero-stat-l">Leaders</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="heroReps">—</div><div class="hero-stat-l">Reps</div></div>
+        <div class="hero-stat"><div class="hero-stat-n" id="heroEvents">—</div><div class="hero-stat-l">Events</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-bar" id="adminBar">
+    <span class="admin-label">🔥 Admin Mode</span>
+    <button class="abtn" id="adminAddBtn" onclick="handleAdminAdd()">+ Add</button>
+    <button class="abtn ghost" onclick="syncFromFirebase()">↻ Sync</button>
+    <button class="abtn danger" onclick="adminLogout()" style="margin-left:auto;">Logout</button>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div class="page-section active" id="page-home">
+    <div class="content">
+      <div class="section-head">
+        <h2 class="section-title">Welcome</h2>
+        <p class="section-sub">Your student council at a glance</p>
+      </div>
+      <!-- Quick cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-bottom:40px;">
+        <div class="card" style="cursor:default;" onclick="navigateTo('members')">
+          <div style="padding:28px 26px;cursor:pointer;">
+            <div style="font-size:2rem;margin-bottom:10px;">👥</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px;">Our Team</div>
+            <div style="font-size:.85rem;color:var(--text3);">Meet the <span id="homeMemCount">—</span> members leading your school</div>
+          </div>
+        </div>
+        <div class="card" onclick="navigateTo('announcements')" style="cursor:pointer;">
+          <div style="padding:28px 26px;">
+            <div style="font-size:2rem;margin-bottom:10px;">📢</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px;">Announcements</div>
+            <div style="font-size:.85rem;color:var(--text3);"><span id="homeAnnCount">—</span> active announcements</div>
+          </div>
+        </div>
+        <div class="card" onclick="navigateTo('events')" style="cursor:pointer;">
+          <div style="padding:28px 26px;">
+            <div style="font-size:2rem;margin-bottom:10px;">📅</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px;">Events</div>
+            <div style="font-size:.85rem;color:var(--text3);"><span id="homeEventCount">—</span> upcoming events this month</div>
+          </div>
+        </div>
+      </div>
+      <!-- Recent announcements preview -->
+      <div class="section-head" style="margin-top:10px;">
+        <h2 class="section-title" style="font-size:1.5rem;">Latest Announcements</h2>
+      </div>
+      <div id="homeAnnPreview" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MEMBERS PAGE -->
+  <div class="page-section" id="page-members">
+    <div class="content">
+      <div class="section-head">
+        <h2 class="section-title">Our Team</h2>
+        <p class="section-sub">Meet the people leading your student council</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-ico">🔍</span>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search by name, role, or class…" autocomplete="off">
+        </div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="fchip on" data-f="all">All</button>
+        <button class="fchip" data-f="leadership">Leadership</button>
+        <button class="fchip" data-f="representative">Representatives</button>
+        <button class="fchip" data-f="12">Grade 12</button>
+        <button class="fchip" data-f="11">Grade 11</button>
+        <button class="fchip" data-f="10">Grade 10</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS PAGE -->
+  <div class="page-section" id="page-announcements">
+    <div class="content">
+      <div class="section-head">
+        <h2 class="section-title">Announcements</h2>
+        <p class="section-sub">News and updates from your student council</p>
+      </div>
+      <div id="annList" class="announcements-grid"></div>
+    </div>
+  </div>
+
+  <!-- EVENTS PAGE -->
+  <div class="page-section" id="page-events">
+    <div class="content">
+      <div class="section-head">
+        <h2 class="section-title">Events Calendar</h2>
+        <p class="section-sub">Stay up to date with school events and activities</p>
+      </div>
+      <div class="cal-layout">
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <div class="cal-month" id="calMonthLabel"></div>
+            <div class="cal-nav">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+              <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="events-sidebar">
+          <div class="events-sidebar-title" id="eventsForDate">Upcoming Events</div>
+          <div class="events-list" id="eventsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>NN Student Council</strong> — Nomt Naran School</p>
+    <p style="margin-top:4px;">Powered by Firebase 🔥</p>
+  </footer>
+</main>
+
+<!-- VIEW MEMBER MODAL -->
+<div class="modal-bg" id="viewModal">
+  <div class="modal-box">
+    <div class="mhead">
+      <button class="mclose" onclick="closeViewModal()">✕</button>
+      <div class="mavatar" id="mAvatar"></div>
+      <div class="mname" id="mName"></div>
+      <div class="mrole" id="mRole"></div>
+    </div>
+    <div class="mbody">
+      <div class="msec"><div class="msec-title">Responsibilities</div><div class="tags" id="mTags"></div></div>
+      <div class="msec"><div class="msec-title">About</div><p class="mbio" id="mBio"></p></div>
+      <div class="msec"><div class="msec-title">Connect</div><div class="socials" id="mSocials"></div></div>
+      <div class="admin-card-btns" id="adminCardBtns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="lbg" id="loginModal">
+  <div class="lbox">
+    <div class="ltitle">Admin Login</div>
+    <div class="lsub">Access the admin panel to manage content</div>
+    <div class="fg"><label class="flabel">Username</label><input class="finput" id="loginUser" type="text" placeholder="admin" autocomplete="off"></div>
+    <div class="fg"><label class="flabel">Password</label><input class="finput" id="loginPass" type="password" placeholder="••••••••"></div>
+    <div class="lerr" id="loginErr">Incorrect credentials. Try again.</div>
+    <div class="faction">
+      <button class="abtn" onclick="doLogin()" style="flex:1;">Login</button>
+      <button class="abtn ghost" onclick="closeLoginModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER FORM MODAL -->
+<div class="mfbg" id="memberFormModal">
+  <div class="mfbox">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:3px;" id="formTitle">Add Member</div>
+    <div style="color:var(--text3);font-size:.82rem;margin-bottom:22px;">Saved to Firebase + local backup</div>
+    <div class="fgrid">
+      <div class="fg ffull">
+        <label class="flabel">Photo Upload</label>
+        <div class="photo-upload-area" onclick="document.getElementById('photoFileInput').click()">
+          <div style="font-size:1.5rem;">📷</div>
+          <div class="photo-upload-text">Click to upload a photo</div>
+          <input type="file" id="photoFileInput" accept="image/*" onchange="handlePhotoUpload(event)">
+          <img id="photoPreviewImg" class="photo-preview-img" alt="Preview">
+        </div>
+      </div>
+      <div class="fg ffull"><label class="flabel">Full Name *</label><input class="finput" id="fName" type="text" placeholder="e.g. Munkhenerel"></div>
+      <div class="fg"><label class="flabel">Role *</label>
+        <select class="finput" id="fRole">
+          <option value="President">President</option>
+          <option value="Vice President">Vice President</option>
+          <option value="Secretary">Secretary</option>
+          <option value="Class Representative" selected>Class Representative</option>
+        </select>
+      </div>
+      <div class="fg"><label class="flabel">Class *</label>
+        <select class="finput" id="fClass">
+          <option value="10A">10A</option><option value="10B">10B</option>
+          <option value="11A">11A</option><option value="11B">11B</option>
+          <option value="12A">12A</option><option value="12B">12B</option>
+        </select>
+      </div>
+      <div class="fg"><label class="flabel">Badge Label</label><input class="finput" id="fBadge" type="text" placeholder="e.g. President"></div>
+      <div class="fg"><label class="flabel">Email</label><input class="finput" id="fEmail" type="email" placeholder="name@student.naran.edu.mn"></div>
+      <div class="fg ffull"><label class="flabel">Photo URL (optional, or use upload above)</label><input class="finput" id="fPhoto" type="text" placeholder="https://…"></div>
+      <div class="fg ffull"><label class="flabel">Responsibilities (comma-separated)</label><input class="finput" id="fResps" type="text" placeholder="Leadership, Planning, Advocacy"></div>
+      <div class="fg ffull"><label class="flabel">Bio</label><textarea class="finput" id="fBio" placeholder="Short description…"></textarea></div>
+    </div>
+    <div class="faction" style="margin-top:8px;">
+      <button class="abtn" onclick="submitMemberForm()" style="flex:1;" id="formSubmitBtn">Save Member</button>
+      <button class="abtn ghost" onclick="closeMemberForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENT FORM MODAL -->
+<div class="afbg" id="annFormModal">
+  <div class="afbox">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:3px;" id="annFormTitle">New Announcement</div>
+    <div style="color:var(--text3);font-size:.82rem;margin-bottom:22px;">Saved to Firebase</div>
+    <div class="fg"><label class="flabel">Title *</label><input class="finput" id="aTitle" type="text" placeholder="Announcement title…"></div>
+    <div class="fg"><label class="flabel">Content *</label><textarea class="finput" id="aBody" style="min-height:100px;" placeholder="Write your announcement…"></textarea></div>
+    <div class="fg"><label class="flabel">Priority</label>
+      <select class="finput" id="aPriority">
+        <option value="high">🔴 High — Important</option>
+        <option value="medium" selected>🟠 Medium — General</option>
+        <option value="low">🟢 Low — Info</option>
+      </select>
+    </div>
+    <div class="fg"><label class="flabel">Posted by</label><input class="finput" id="aAuthor" type="text" placeholder="e.g. Student Council President"></div>
+    <div class="faction">
+      <button class="abtn" onclick="submitAnnForm()" style="flex:1;">Post Announcement</button>
+      <button class="abtn ghost" onclick="closeAnnForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT FORM MODAL -->
+<div class="efbg" id="eventFormModal">
+  <div class="efbox">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:3px;" id="eventFormTitle">New Event</div>
+    <div style="color:var(--text3);font-size:.82rem;margin-bottom:22px;">Saved to Firebase</div>
+    <div class="fg"><label class="flabel">Event Name *</label><input class="finput" id="eName" type="text" placeholder="e.g. Sports Day 2026"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="fg"><label class="flabel">Date *</label><input class="finput" id="eDate" type="date"></div>
+      <div class="fg"><label class="flabel">Time</label><input class="finput" id="eTime" type="time" value="09:00"></div>
+    </div>
+    <div class="fg"><label class="flabel">Location</label><input class="finput" id="eLocation" type="text" placeholder="e.g. School Gymnasium"></div>
+    <div class="fg"><label class="flabel">Category</label>
+      <select class="finput" id="eCategory">
+        <option value="academic">📚 Academic</option>
+        <option value="sports">⚽ Sports</option>
+        <option value="social" selected>🎉 Social</option>
+        <option value="other">📌 Other</option>
+      </select>
+    </div>
+    <div class="fg"><label class="flabel">Description</label><textarea class="finput" id="eDesc" placeholder="Brief description…"></textarea></div>
+    <div class="faction">
+      <button class="abtn" onclick="submitEventForm()" style="flex:1;">Save Event</button>
+      <button class="abtn ghost" onclick="closeEventForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="btt" id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-analytics.js";
+import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA6Z5w58kcAtp_A6Zd15KwhuUqFonBMgII",
+  authDomain: "nn-student-council.firebaseapp.com",
+  projectId: "nn-student-council",
+  storageBucket: "nn-student-council.firebasestorage.app",
+  messagingSenderId: "559359564060",
+  appId: "1:559359564060:web:8403f8fec2b0851f23c2d9",
+  measurementId: "G-4FJX6DLZKK"
+};
+const app = initializeApp(firebaseConfig);
+getAnalytics(app);
+const db = getFirestore(app);
+
+// ===== SEED DATA =====
+const SEED_MEMBERS = [
+  {id:"1",name:"Munkhenerel",role:"President",class:"12B",category:"leadership",photo:"test-removebg-preview.png",badge:"President",responsibilities:["Leadership","Strategic Planning","Student Advocacy","Council Management"],bio:"Leading the NN Student Council with dedication and vision. Committed to representing student voices and improving campus life.",email:"munkhenerel@student.naran.edu.mn"},
+  {id:"2",name:"Misheel",role:"Vice President",class:"11A",category:"leadership",photo:null,badge:"VP",responsibilities:["Operations","Event Coordination","Team Support"],bio:"Supporting the president and managing day-to-day operations of the student council.",email:"misheel@student.naran.edu.mn"},
+  {id:"3",name:"Bilguun",role:"Secretary",class:"12B",category:"leadership",photo:null,badge:"Secretary",responsibilities:["Documentation","Communications","Record Keeping"],bio:"Managing all official documentation and communications for the student council.",email:"bilguun@student.naran.edu.mn"},
+  {id:"4",name:"Tselmuun",role:"Class Representative",class:"10B",category:"representative",photo:null,badge:"10B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing the interests and concerns of Grade 10B students.",email:"tselmuun@student.naran.edu.mn"},
+  {id:"5",name:"Emuujin",role:"Class Representative",class:"11B",category:"representative",photo:null,badge:"11B Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 11B students.",email:"emuujin@student.naran.edu.mn"},
+  {id:"6",name:"Goomaral",role:"Class Representative",class:"12A",category:"representative",photo:null,badge:"12A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 12A students.",email:"goomaral@student.naran.edu.mn"},
+  {id:"7",name:"Enguun",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"enguun@student.naran.edu.mn"},
+  {id:"8",name:"Chinhuslen",role:"Class Representative",class:"10A",category:"representative",photo:null,badge:"10A Rep",responsibilities:["Class Leadership","Student Voice","Events"],bio:"Representing Grade 10A students.",email:"chinhuslen@student.naran.edu.mn"},
+];
+
+const SEED_ANNOUNCEMENTS = [
+  {id:"ann1",title:"Welcome Back to the New Semester!",body:"We hope everyone had a wonderful break. The student council is excited to kick off a great semester with new events and initiatives planned for all grades.",priority:"high",author:"Student Council President",date:"2026-03-01",icon:"🎉"},
+  {id:"ann2",title:"Student Council Meeting — All Welcome",body:"We are holding an open council meeting this Friday at 4PM in Room 201. All students are welcome to attend and share their ideas and feedback.",priority:"medium",author:"Secretary Bilguun",date:"2026-03-10",icon:"📋"},
+  {id:"ann3",title:"Lost & Found Update",body:"There are several items in the lost and found box at the main office. Please check if any belong to you before the end of the week.",priority:"low",author:"Student Council",date:"2026-03-15",icon:"🔍"},
+];
+
+const today = new Date();
+const SEED_EVENTS = [
+  {id:"evt1",name:"Spring Sports Day",date:`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-18`,time:"09:00",location:"School Grounds",category:"sports",description:"Annual spring sports day featuring track, football, and team competitions."},
+  {id:"evt2",name:"Science Fair",date:`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-22`,time:"13:00",location:"Main Hall",category:"academic",description:"Students present their science projects to judges and guests."},
+  {id:"evt3",name:"End of Year Celebration",date:`${today.getFullYear()}-${String(today.getMonth()+2).padStart(2,'0')}-05`,time:"15:00",location:"School Auditorium",category:"social",description:"A celebration event for all students to mark the end of the academic year."},
+];
+
+// ===== STATE =====
+let allMembers = [];
+let allAnnouncements = [];
+let allEvents = [];
+let currentFilter = "all";
+let currentSearch = "";
+let isAdmin = false;
+let editingMemberId = null;
+let editingAnnId = null;
+let editingEventId = null;
+let uploadedPhotoBase64 = null;
+let calYear = today.getFullYear();
+let calMonth = today.getMonth();
+let selectedCalDate = null;
+let currentPage = "home";
+
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "nncouncil2026";
+
+// ===== FIREBASE =====
+async function fbGet(col) {
+  try { const s = await getDocs(collection(db, col)); return s.empty ? null : s.docs.map(d=>({...d.data(),id:d.id})); }
+  catch(e) { console.warn("Firebase read:", e); return null; }
+}
+async function fbSet(col, item) {
+  try { await setDoc(doc(db, col, String(item.id)), item); return true; }
+  catch(e) { console.warn("Firebase write:", e); return false; }
+}
+async function fbDel(col, id) {
+  try { await deleteDoc(doc(db, col, String(id))); } catch(e) {}
+}
+
+// ===== LOCAL STORAGE =====
+const lsKey = k => `nn_${k}_v3`;
+function saveLocal(key, data) { try { localStorage.setItem(lsKey(key), JSON.stringify(data)); } catch(e){} }
+function loadLocal(key) { try { return JSON.parse(localStorage.getItem(lsKey(key))); } catch { return null; } }
+
+// ===== INIT =====
+async function init() {
+  const [fbM, fbA, fbE] = await Promise.all([fbGet("members"), fbGet("announcements"), fbGet("events")]);
+  allMembers = fbM?.length ? fbM : (loadLocal("members") || [...SEED_MEMBERS]);
+  allAnnouncements = fbA?.length ? fbA : (loadLocal("announcements") || [...SEED_ANNOUNCEMENTS]);
+  allEvents = fbE?.length ? fbE : (loadLocal("events") || [...SEED_EVENTS]);
+  saveLocal("members", allMembers); saveLocal("announcements", allAnnouncements); saveLocal("events", allEvents);
+  if (fbM?.length) showToast("✅ Live from Firebase");
+  renderAll();
+  setTimeout(() => document.getElementById("loader").classList.add("gone"), 1100);
+}
+
+function renderAll() {
+  renderMembers(); renderAnnouncements(); renderCalendar(); renderEventsList();
+  updateStats(); updateHomePage();
+}
+
+// ===== STATS =====
+function updateStats() {
+  const v = allMembers.filter(m=>m.name);
+  document.getElementById("heroTotal").textContent = v.length;
+  document.getElementById("heroLeaders").textContent = v.filter(m=>m.category==="leadership").length;
+  document.getElementById("heroReps").textContent = v.filter(m=>m.category==="representative").length;
+  const now = new Date(); const m = now.getMonth(), y = now.getFullYear();
+  document.getElementById("heroEvents").textContent = allEvents.filter(e=>{const d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y;}).length;
+  const annBadge = document.getElementById("annBadge");
+  if (allAnnouncements.length > 0) { annBadge.textContent = allAnnouncements.length; annBadge.style.display=""; }
+  else annBadge.style.display="none";
+}
+
+function updateHomePage() {
+  document.getElementById("homeMemCount").textContent = allMembers.filter(m=>m.name).length;
+  document.getElementById("homeAnnCount").textContent = allAnnouncements.length;
+  const now = new Date();
+  document.getElementById("homeEventCount").textContent = allEvents.filter(e=>{const d=new Date(e.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
+  const preview = document.getElementById("homeAnnPreview");
+  const recent = [...allAnnouncements].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
+  if (!recent.length) { preview.innerHTML = `<div style="color:var(--text3);font-size:.9rem;">No announcements yet.</div>`; return; }
+  preview.innerHTML = recent.map(a => annCardHTML(a, false)).join("");
+}
+
+// ===== MEMBERS =====
+function renderMembers() {
+  const grid = document.getElementById("grid");
+  const q = currentSearch.toLowerCase();
+  const filtered = allMembers.filter(m => {
+    if (!m.name) return false;
+    const mf = currentFilter==="all"||m.category===currentFilter||(m.class||"").startsWith(currentFilter);
+    const ms = !q||m.name.toLowerCase().includes(q)||(m.role||"").toLowerCase().includes(q)||(m.class||"").toLowerCase().includes(q);
+    return mf && ms;
+  });
+  if (!filtered.length) { grid.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-msg">No members found</div><p>Try a different search or filter</p></div>`; return; }
+  grid.innerHTML = filtered.map((m,i)=>{
+    const ini = (m.name||"?")[0].toUpperCase();
+    const imgBlock = m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.style.display='none'"><div class="card-initial" style="position:absolute;">${ini}</div>` : `<div class="card-initial">${ini}</div>`;
+    return `<div class="card" style="animation-delay:${i*.06}s" onclick="openViewModal('${m.id}')">
+      <div class="card-badge">${esc(m.badge||m.role||"")}</div>
+      <div class="card-img">${imgBlock}</div>
+      <div class="card-body">
+        <div class="card-name">${esc(m.name)}</div>
+        <div class="card-role">${esc(m.role||"")}</div>
+        <div class="card-class">Class ${esc(m.class||"")}</div>
+      </div></div>`;
+  }).join("");
+}
+
+// ===== ANNOUNCEMENTS =====
+function annCardHTML(a, showAdmin=false) {
+  const icons = {high:"🔴",medium:"🟠",low:"🟢"};
+  const labels = {high:"Important",medium:"General",low:"Info"};
+  const date = a.date ? new Date(a.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "";
+  return `<div class="ann-card priority-${a.priority||'medium'}" data-ann-id="${a.id}">
+    <div class="ann-top">
+      <div class="ann-icon ${a.priority||'medium'}">${a.icon||icons[a.priority]||"📢"}</div>
+      <div class="ann-meta">
+        <div class="ann-title">${esc(a.title)}</div>
+        <div class="ann-date">${date}${a.author?' · '+esc(a.author):''}</div>
+      </div>
+    </div>
+    <div class="ann-body">${esc(a.body)}</div>
+    <span class="ann-tag ${a.priority||'medium'}">${icons[a.priority]||'📢'} ${labels[a.priority]||'Info'}</span>
+    ${showAdmin && isAdmin ? `<div class="ann-admin-btns show">
+      <button class="abtn" onclick="editAnn('${a.id}')">✏️ Edit</button>
+      <button class="abtn danger" onclick="deleteAnn('${a.id}')">🗑 Delete</button>
+    </div>`:''}
+  </div>`;
+}
+function renderAnnouncements() {
+  const list = document.getElementById("annList");
+  if (!allAnnouncements.length) { list.innerHTML=`<div class="empty"><div class="empty-icon">📢</div><div class="empty-msg">No announcements yet</div></div>`; return; }
+  const sorted = [...allAnnouncements].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  list.innerHTML = sorted.map(a=>annCardHTML(a,true)).join("");
+}
+
+// ===== CALENDAR =====
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function renderCalendar() {
+  document.getElementById("calMonthLabel").textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const grid = document.getElementById("calGrid");
+  // Header
+  let html = DAYS.map(d=>`<div class="cal-dow">${d}</div>`).join("");
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+  // Prev month
+  for (let i=first-1;i>=0;i--) {
+    html += `<div class="cal-day other-month">${prevDays-i}</div>`;
+  }
+  // Current month
+  for (let d=1;d<=daysInMonth;d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hasEv = allEvents.some(e=>e.date===dateStr);
+    const isToday = dateStr===todayStr;
+    const isSel = dateStr===selectedCalDate;
+    html += `<div class="cal-day${isToday?' today':''}${hasEv?' has-event':''}${isSel?' selected':''}" onclick="selectDay('${dateStr}')">${d}</div>`;
+  }
+  // Next month fill
+  const total = first + daysInMonth;
+  const remaining = total % 7 === 0 ? 0 : 7 - (total%7);
+  for (let d=1;d<=remaining;d++) html += `<div class="cal-day other-month">${d}</div>`;
+  grid.innerHTML = html;
+}
+
+window.selectDay = function(dateStr) {
+  selectedCalDate = dateStr;
+  renderCalendar();
+  renderEventsList(dateStr);
+  const d = new Date(dateStr);
+  document.getElementById("eventsForDate").textContent = `Events — ${d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}`;
+}
+
+window.changeMonth = function(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth=0; calYear++; }
+  if (calMonth < 0) { calMonth=11; calYear--; }
+  selectedCalDate = null;
+  renderCalendar();
+  renderEventsList();
+  document.getElementById("eventsForDate").textContent = "Upcoming Events";
+}
+
+const catColors = {academic:"var(--blue)",sports:"var(--green)",social:"var(--or)",other:"var(--gold)"};
+function renderEventsList(filterDate=null) {
+  const list = document.getElementById("eventsList");
+  let events = [...allEvents].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if (filterDate) events = events.filter(e=>e.date===filterDate);
+  else events = events.filter(e=>new Date(e.date)>=new Date(today.toDateString())).slice(0,8);
+  if (!events.length) { list.innerHTML=`<div class="no-events">${filterDate?'No events this day':'No upcoming events'}</div>`; return; }
+  list.innerHTML = events.map(e=>{
+    const color = catColors[e.category]||catColors.other;
+    const d = new Date(e.date);
+    const dateStr = d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    const timeStr = e.time ? ` · ${e.time}` : "";
+    return `<div class="event-item">
+      <div class="event-item-top">
+        <div class="event-dot dot-${e.category||'other'}" style="background:${color};"></div>
+        <div class="event-name">${esc(e.name)}</div>
+      </div>
+      <div class="event-time">${dateStr}${timeStr}</div>
+      ${e.location?`<div class="event-location">📍 ${esc(e.location)}</div>`:''}
+      ${isAdmin?`<div style="display:flex;gap:7px;margin-top:10px;">
+        <button class="abtn" style="padding:5px 12px;font-size:.75rem;" onclick="editEvent('${e.id}')">✏️ Edit</button>
+        <button class="abtn danger" style="padding:5px 12px;font-size:.75rem;" onclick="deleteEvent('${e.id}')">🗑</button>
+      </div>`:''}
+    </div>`;
+  }).join("");
+}
+
+// ===== VIEW MEMBER MODAL =====
+window.openViewModal = function(id) {
+  const m = allMembers.find(x=>String(x.id)===String(id)); if(!m) return;
+  const ini = (m.name||"?")[0].toUpperCase();
+  const av = document.getElementById("mAvatar");
+  av.innerHTML = m.photo ? `<img src="${esc(m.photo)}" onerror="this.remove();">` : ini;
+  document.getElementById("mName").textContent = m.name;
+  document.getElementById("mRole").textContent = `${m.role||""} — Class ${m.class||""}`;
+  document.getElementById("mTags").innerHTML = (m.responsibilities||[]).map(r=>`<span class="tag">${esc(r)}</span>`).join("");
+  document.getElementById("mBio").textContent = m.bio||"";
+  document.getElementById("mSocials").innerHTML = `${m.email?`<a class="sbtn" href="mailto:${esc(m.email)}" title="Email">✉️</a>`:""}<a class="sbtn" href="https://www.instagram.com" target="_blank" title="Instagram">📷</a>`;
+  const acb = document.getElementById("adminCardBtns");
+  if (isAdmin) { acb.classList.add("show"); acb.innerHTML=`<button class="abtn" onclick="editMember('${id}')">✏️ Edit</button><button class="abtn danger" onclick="deleteMember('${id}')">🗑 Delete</button>`; }
+  else acb.classList.remove("show");
+  document.getElementById("viewModal").classList.add("open");
+  document.body.style.overflow="hidden";
+};
+window.closeViewModal = function() { document.getElementById("viewModal").classList.remove("open"); document.body.style.overflow=""; };
+
+// ===== ADMIN LOGIN =====
+window.openLoginModal = function() { if(isAdmin){showToast("Already in admin mode");return;} document.getElementById("loginModal").classList.add("open"); };
+window.closeLoginModal = function() { document.getElementById("loginModal").classList.remove("open"); document.getElementById("loginErr").classList.remove("show"); };
+window.doLogin = function() {
+  if(document.getElementById("loginUser").value.trim()===ADMIN_USER && document.getElementById("loginPass").value===ADMIN_PASS) {
+    isAdmin=true; closeLoginModal(); document.getElementById("adminBar").classList.add("open"); showToast("🔐 Admin mode activated");
+    renderAnnouncements(); renderEventsList(selectedCalDate||null);
+  } else document.getElementById("loginErr").classList.add("show");
+};
+window.adminLogout = function() { isAdmin=false; document.getElementById("adminBar").classList.remove("open"); showToast("Logged out"); renderAnnouncements(); renderEventsList(selectedCalDate||null); };
+
+// ===== ADMIN ADD (context-aware) =====
+window.handleAdminAdd = function() {
+  if (currentPage==="announcements") openAnnForm(null);
+  else if (currentPage==="events") openEventForm(null);
+  else openMemberForm(null);
+};
+
+// ===== MEMBER FORM =====
+window.openMemberForm = function(id) {
+  editingMemberId=id; uploadedPhotoBase64=null;
+  document.getElementById("formTitle").textContent = id?"Edit Member":"Add Member";
+  document.getElementById("formSubmitBtn").textContent = id?"Save Changes":"Save Member";
+  document.getElementById("photoPreviewImg").classList.remove("show");
+  document.getElementById("photoFileInput").value="";
+  if (id) {
+    const m=allMembers.find(x=>String(x.id)===String(id));
+    if(m) {
+      document.getElementById("fName").value=m.name||"";
+      document.getElementById("fRole").value=m.role||"Class Representative";
+      document.getElementById("fClass").value=m.class||"10A";
+      document.getElementById("fBadge").value=m.badge||"";
+      document.getElementById("fEmail").value=m.email||"";
+      document.getElementById("fPhoto").value=m.photo||"";
+      document.getElementById("fResps").value=(m.responsibilities||[]).join(", ");
+      document.getElementById("fBio").value=m.bio||"";
+      if(m.photo){const pi=document.getElementById("photoPreviewImg");pi.src=m.photo;pi.classList.add("show");}
+    }
+  } else {
+    ["fName","fBadge","fEmail","fPhoto","fResps","fBio"].forEach(x=>document.getElementById(x).value="");
+    document.getElementById("fRole").value="Class Representative";
+    document.getElementById("fClass").value="10A";
+  }
+  document.getElementById("memberFormModal").classList.add("open");
+};
+window.closeMemberForm = function() { document.getElementById("memberFormModal").classList.remove("open"); editingMemberId=null; uploadedPhotoBase64=null; };
+window.submitMemberForm = async function() {
+  const name=document.getElementById("fName").value.trim(); if(!name){showToast("⚠️ Name required");return;}
+  const role=document.getElementById("fRole").value;
+  const photoUrl = uploadedPhotoBase64 || document.getElementById("fPhoto").value.trim() || null;
+  const member={id:editingMemberId||String(Date.now()),name,role,class:document.getElementById("fClass").value,category:["President","Vice President","Secretary"].includes(role)?"leadership":"representative",badge:document.getElementById("fBadge").value.trim()||role,email:document.getElementById("fEmail").value.trim(),photo:photoUrl,responsibilities:document.getElementById("fResps").value.split(",").map(s=>s.trim()).filter(Boolean),bio:document.getElementById("fBio").value.trim()};
+  if(editingMemberId){const i=allMembers.findIndex(x=>String(x.id)===String(editingMemberId));if(i>-1)allMembers[i]=member;else allMembers.push(member);}
+  else allMembers.push(member);
+  saveLocal("members",allMembers);
+  const ok=await fbSet("members",member);
+  showToast(ok?"✅ Saved to Firebase":"💾 Saved locally");
+  closeMemberForm(); closeViewModal(); renderMembers(); updateStats(); updateHomePage();
+};
+window.editMember = function(id){closeViewModal();openMemberForm(id);};
+window.deleteMember = async function(id){
+  if(!confirm("Delete this member?")) return;
+  allMembers=allMembers.filter(x=>String(x.id)!==String(id));
+  saveLocal("members",allMembers); await fbDel("members",id);
+  showToast("🗑 Deleted"); closeViewModal(); renderMembers(); updateStats(); updateHomePage();
+};
+
+// Photo upload
+window.handlePhotoUpload = function(event) {
+  const file=event.target.files[0]; if(!file) return;
+  if(file.size>800000){showToast("⚠️ Photo too large (max ~800KB)");return;}
+  const reader=new FileReader();
+  reader.onload=e=>{uploadedPhotoBase64=e.target.result;const pi=document.getElementById("photoPreviewImg");pi.src=uploadedPhotoBase64;pi.classList.add("show");};
+  reader.readAsDataURL(file);
+};
+
+// ===== ANNOUNCEMENT FORM =====
+window.openAnnForm = function(id) {
+  editingAnnId=id;
+  document.getElementById("annFormTitle").textContent=id?"Edit Announcement":"New Announcement";
+  if(id){const a=allAnnouncements.find(x=>String(x.id)===String(id));if(a){document.getElementById("aTitle").value=a.title||"";document.getElementById("aBody").value=a.body||"";document.getElementById("aPriority").value=a.priority||"medium";document.getElementById("aAuthor").value=a.author||"";}}
+  else{["aTitle","aBody","aAuthor"].forEach(x=>document.getElementById(x).value="");document.getElementById("aPriority").value="medium";}
+  document.getElementById("annFormModal").classList.add("open");
+};
+window.closeAnnForm = function(){document.getElementById("annFormModal").classList.remove("open");editingAnnId=null;};
+window.submitAnnForm = async function(){
+  const title=document.getElementById("aTitle").value.trim();const body=document.getElementById("aBody").value.trim();
+  if(!title||!body){showToast("⚠️ Title and content required");return;}
+  const priority=document.getElementById("aPriority").value;
+  const icons={high:"🔴",medium:"📢",low:"✅"};
+  const ann={id:editingAnnId||String(Date.now()),title,body,priority,author:document.getElementById("aAuthor").value.trim(),date:new Date().toISOString().split("T")[0],icon:icons[priority]||"📢"};
+  if(editingAnnId){const i=allAnnouncements.findIndex(x=>String(x.id)===String(editingAnnId));if(i>-1)allAnnouncements[i]=ann;else allAnnouncements.push(ann);}
+  else allAnnouncements.push(ann);
+  saveLocal("announcements",allAnnouncements);
+  const ok=await fbSet("announcements",ann);
+  showToast(ok?"✅ Saved to Firebase":"💾 Saved locally");
+  closeAnnForm(); renderAnnouncements(); updateStats(); updateHomePage();
+};
+window.editAnn=function(id){openAnnForm(id);};
+window.deleteAnn=async function(id){
+  if(!confirm("Delete this announcement?")) return;
+  allAnnouncements=allAnnouncements.filter(x=>String(x.id)!==String(id));
+  saveLocal("announcements",allAnnouncements); await fbDel("announcements",id);
+  showToast("🗑 Deleted"); renderAnnouncements(); updateStats(); updateHomePage();
+};
+
+// ===== EVENT FORM =====
+window.openEventForm = function(id) {
+  editingEventId=id;
+  document.getElementById("eventFormTitle").textContent=id?"Edit Event":"New Event";
+  if(id){const e=allEvents.find(x=>String(x.id)===String(id));if(e){document.getElementById("eName").value=e.name||"";document.getElementById("eDate").value=e.date||"";document.getElementById("eTime").value=e.time||"09:00";document.getElementById("eLocation").value=e.location||"";document.getElementById("eCategory").value=e.category||"social";document.getElementById("eDesc").value=e.description||"";}}
+  else{["eName","eLocation","eDesc"].forEach(x=>document.getElementById(x).value="");document.getElementById("eDate").value="";document.getElementById("eTime").value="09:00";document.getElementById("eCategory").value="social";}
+  document.getElementById("eventFormModal").classList.add("open");
+};
+window.closeEventForm=function(){document.getElementById("eventFormModal").classList.remove("open");editingEventId=null;};
+window.submitEventForm=async function(){
+  const name=document.getElementById("eName").value.trim();const date=document.getElementById("eDate").value;
+  if(!name||!date){showToast("⚠️ Name and date required");return;}
+  const evt={id:editingEventId||String(Date.now()),name,date,time:document.getElementById("eTime").value,location:document.getElementById("eLocation").value.trim(),category:document.getElementById("eCategory").value,description:document.getElementById("eDesc").value.trim()};
+  if(editingEventId){const i=allEvents.findIndex(x=>String(x.id)===String(editingEventId));if(i>-1)allEvents[i]=evt;else allEvents.push(evt);}
+  else allEvents.push(evt);
+  saveLocal("events",allEvents);
+  const ok=await fbSet("events",evt);
+  showToast(ok?"✅ Saved to Firebase":"💾 Saved locally");
+  closeEventForm(); renderCalendar(); renderEventsList(selectedCalDate||null); updateStats();
+};
+window.editEvent=function(id){openEventForm(id);};
+window.deleteEvent=async function(id){
+  if(!confirm("Delete this event?")) return;
+  allEvents=allEvents.filter(x=>String(x.id)!==String(id));
+  saveLocal("events",allEvents); await fbDel("events",id);
+  showToast("🗑 Deleted"); renderCalendar(); renderEventsList(selectedCalDate||null); updateStats();
+};
+
+// ===== NAVIGATION =====
+window.navigateTo = function(page) {
+  document.querySelectorAll(".page-section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(`page-${page}`).classList.add("active");
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
+  const btn = document.querySelector(`[data-page="${page}"]`);
+  if(btn) btn.classList.add("active");
+  currentPage = page;
+  // Update add button label
+  const addBtn = document.getElementById("adminAddBtn");
+  if(page==="announcements") addBtn.textContent="+ Add Announcement";
+  else if(page==="events") addBtn.textContent="+ Add Event";
+  else addBtn.textContent="+ Add Member";
+  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+  document.getElementById("mobileToggle").classList.remove("open");
+};
+
+// ===== SYNC =====
+window.syncFromFirebase = async function() {
+  showToast("↻ Syncing…");
+  const [fbM, fbA, fbE] = await Promise.all([fbGet("members"), fbGet("announcements"), fbGet("events")]);
+  if (fbM?.length) { allMembers=fbM; saveLocal("members",allMembers); }
+  else { showToast("⬆️ Pushing members to Firebase…"); for(const m of allMembers) await fbSet("members",m); }
+  if (fbA?.length) { allAnnouncements=fbA; saveLocal("announcements",allAnnouncements); }
+  else { for(const a of allAnnouncements) await fbSet("announcements",a); }
+  if (fbE?.length) { allEvents=fbE; saveLocal("events",allEvents); }
+  else { for(const e of allEvents) await fbSet("events",e); }
+  renderAll(); showToast("✅ Sync complete!");
+};
+
+// ===== THEME =====
+window.toggleTheme = function() {
+  const d=document.documentElement.getAttribute("data-theme")==="dark";
+  const next=d?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  localStorage.setItem("nn_theme",next);
+  document.getElementById("themeBtn").innerHTML=next==="dark"?"<span>☀️</span> Light Mode":"<span>🌙</span> Dark Mode";
+};
+
+// ===== UTILS =====
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000);}
+window.showToast=showToast;
+
+// ===== EVENTS =====
+document.getElementById("searchInput").addEventListener("input",e=>{currentSearch=e.target.value;renderMembers();});
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest(".fchip");if(!b)return;
+  document.querySelectorAll(".fchip").forEach(x=>x.classList.remove("on"));b.classList.add("on");currentFilter=b.dataset.f;renderMembers();
+});
+document.querySelectorAll("[data-page]").forEach(btn=>{btn.addEventListener("click",()=>navigateTo(btn.dataset.page));});
+window.addEventListener("scroll",()=>document.getElementById("btt").classList.toggle("show",scrollY>400));
+document.getElementById("mobileToggle").addEventListener("click",()=>{
+  ["sidebar","overlay","mobileToggle"].forEach(id=>document.getElementById(id).classList.toggle("open"));
+});
+document.getElementById("overlay").addEventListener("click",()=>{
+  ["sidebar","overlay","mobileToggle"].forEach(id=>document.getElementById(id).classList.remove("open"));
+});
+document.getElementById("viewModal").addEventListener("click",e=>{if(e.target===document.getElementById("viewModal"))closeViewModal();});
+document.getElementById("loginModal").addEventListener("click",e=>{if(e.target===document.getElementById("loginModal"))closeLoginModal();});
+document.getElementById("memberFormModal").addEventListener("click",e=>{if(e.target===document.getElementById("memberFormModal"))closeMemberForm();});
+document.getElementById("annFormModal").addEventListener("click",e=>{if(e.target===document.getElementById("annFormModal"))closeAnnForm();});
+document.getElementById("eventFormModal").addEventListener("click",e=>{if(e.target===document.getElementById("eventFormModal"))closeEventForm();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewModal();closeLoginModal();closeMemberForm();closeAnnForm();closeEventForm();}});
+document.getElementById("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+document.getElementById("logoImg").addEventListener("error",function(){this.style.display="none";document.getElementById("logoFb").style.display="block";});
+
+// Restore theme
+const savedTheme=localStorage.getItem("nn_theme")||"light";
+document.documentElement.setAttribute("data-theme",savedTheme);
+document.getElementById("themeBtn").innerHTML=savedTheme==="dark"?"<span>☀️</span> Light Mode":"<span>🌙</span> Dark Mode";
+
+// GO
+init();
+</script>
+</body>
+</html>
